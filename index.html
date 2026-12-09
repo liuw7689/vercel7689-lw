@@ -1,431 +1,134 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>新能源 · 绿色未来</title>
-    <style>
-        /* 纯HTML也能优雅——通过内联样式表实现完整视觉 */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, 'Helvetica Neue', sans-serif;
-            background: linear-gradient(145deg, #f4fbf7 0%, #e3f2e9 100%);
-            color: #1e2f2a;
-            line-height: 1.6;
-            padding: 2rem 1.5rem;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .page {
-            max-width: 1280px;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(3px);
-            border-radius: 4rem 4rem 2rem 2rem;
-            box-shadow: 0 25px 40px -15px rgba(0, 60, 30, 0.25);
-            padding: 2.5rem 2.8rem;
-            border: 1px solid rgba(100, 200, 140, 0.3);
-        }
-
-        /* 头部区域 */
-        header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px dashed #a5d6b7;
-        }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-        }
-
-        .logo-icon {
-            font-size: 2.8rem;
-            filter: drop-shadow(0 6px 6px rgba(30, 100, 50, 0.2));
-        }
-
-        .logo-text {
-            font-weight: 700;
-            font-size: 1.8rem;
-            letter-spacing: -0.02em;
-            color: #0f4b3a;
-        }
-
-        .logo-text span {
-            color: #2e9b6b;
-            font-weight: 800;
-        }
-
-        .tagline {
-            background: #1e4d3a;
-            color: #e2ffe9;
-            padding: 0.4rem 1.2rem;
-            border-radius: 40px;
-            font-weight: 500;
-            font-size: 0.95rem;
-            box-shadow: 0 4px 10px rgba(0, 80, 40, 0.2);
-            white-space: nowrap;
-        }
-
-        /* 主横幅 */
-        .hero {
-            background: linear-gradient(120deg, #c8f0da, #b1e6c9);
-            border-radius: 2.5rem;
-            padding: 2.2rem 2.5rem;
-            margin-bottom: 3rem;
-            box-shadow: inset 0 1px 8px rgba(255, 255, 255, 0.9), 0 10px 20px -8px #1d5a3c;
-            border: 1px solid #9fd9b6;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .hero-content {
-            flex: 2 1 300px;
-        }
-
-        .hero h1 {
-            font-size: 2.7rem;
-            font-weight: 800;
-            line-height: 1.2;
-            color: #073d29;
-            margin-bottom: 1rem;
-            letter-spacing: -0.02em;
-        }
-
-        .hero h1 .highlight {
-            background: linear-gradient(to right, #04663e, #1f9b64);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 900;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: #1a3d2e;
-            max-width: 550px;
-            font-weight: 400;
-            margin-bottom: 1.8rem;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: #0e3e2c;
-            color: #f0fff5;
-            text-decoration: none;
-            padding: 1rem 2.8rem;
-            border-radius: 60px;
-            font-weight: 700;
-            font-size: 1.2rem;
-            border: 2px solid #56b180;
-            transition: all 0.15s ease;
-            box-shadow: 0 12px 18px -8px #0f432e;
-            letter-spacing: 0.5px;
-        }
-
-        .cta-button:hover {
-            background: #1a6547;
-            border-color: #9ae6b8;
-            transform: scale(1.02);
-            box-shadow: 0 18px 25px -10px #0f432e;
-        }
-
-        .hero-illustration {
-            flex: 1 1 160px;
-            text-align: center;
-            font-size: 7rem;
-            line-height: 1;
-            filter: drop-shadow(0 8px 12px rgba(20, 80, 40, 0.25));
-            opacity: 0.95;
-        }
-
-        /* 数据/优势卡片 */
-        .section-title {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 1.8rem;
-            color: #0e3d2b;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-        }
-
-        .section-title i {
-            font-size: 2rem;
-            font-style: normal;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.8rem;
-            margin-bottom: 3rem;
-        }
-
-        .card {
-            background: #ffffffd9;
-            backdrop-filter: blur(4px);
-            border-radius: 2rem;
-            padding: 2rem 1.8rem;
-            box-shadow: 0 8px 22px -6px rgba(20, 70, 40, 0.12);
-            border: 1px solid #b9dfc9;
-            transition: all 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-6px);
-            border-color: #5db382;
-            box-shadow: 0 22px 28px -12px #275f41;
-            background: #ffffff;
-        }
-
-        .card-icon {
-            font-size: 2.8rem;
-            margin-bottom: 0.8rem;
-        }
-
-        .card h3 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: #0d412c;
-            margin-bottom: 0.75rem;
-        }
-
-        .card p {
-            color: #1f4937;
-            font-size: 1rem;
-            font-weight: 400;
-        }
-
-        /* 支持列表 / 行动 */
-        .impact-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem;
-            margin: 2.5rem 0 3rem;
-            background: #daf1e4b8;
-            border-radius: 3rem;
-            padding: 2rem 2.5rem;
-            border: 1px solid #a5d6b7;
-        }
-
-        .impact-item {
-            flex: 1 1 180px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .impact-number {
-            font-size: 2.6rem;
-            font-weight: 800;
-            color: #02673e;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-        }
-
-        .impact-label {
-            font-size: 1.05rem;
-            color: #1d4a35;
-            font-weight: 500;
-            max-width: 180px;
-        }
-
-        /* 号召区块 */
-        .callout {
-            background: #042f1f;
-            border-radius: 2.5rem;
-            padding: 2.5rem 2.8rem;
-            color: #e7ffee;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            margin-top: 1rem;
-            box-shadow: 0 25px 35px -12px #021f14;
-        }
-
-        .callout h2 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #ccf5dd;
-            margin-bottom: 0.4rem;
-        }
-
-        .callout p {
-            font-size: 1.15rem;
-            color: #b8e6cf;
-            max-width: 500px;
-        }
-
-        .callout .cta-button {
-            background: #d5f5e3;
-            color: #042f1f;
-            border-color: #d5f5e3;
-            box-shadow: 0 12px 18px -6px #021f14;
-            font-size: 1.1rem;
-            padding: 0.9rem 2.5rem;
-        }
-
-        .callout .cta-button:hover {
-            background: #ffffff;
-            color: #042f1f;
-            border-color: #ffffff;
-        }
-
-        /* 页脚 */
-        footer {
-            margin-top: 2.8rem;
-            text-align: center;
-            color: #265f45;
-            font-size: 0.95rem;
-            border-top: 1px solid #b3dac5;
-            padding-top: 1.5rem;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1rem 2rem;
-        }
-
-        footer span {
-            font-weight: 600;
-            color: #0b4d34;
-        }
-
-        /* 响应式小调 */
-        @media (max-width: 700px) {
-            .page {
-                padding: 1.8rem 1.5rem;
-                border-radius: 2.5rem 2.5rem 1.5rem 1.5rem;
-            }
-
-            .hero h1 {
-                font-size: 2.1rem;
-            }
-
-            .hero-illustration {
-                font-size: 5rem;
-            }
-
-            .callout {
-                flex-direction: column;
-                text-align: center;
-                gap: 1.5rem;
-            }
-
-            .section-title {
-                font-size: 1.7rem;
-            }
-
-            .logo-text {
-                font-size: 1.4rem;
-            }
-
-            .tagline {
-                font-size: 0.8rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inkwell &amp; Co. — Fine Fountain Pens</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, serif; color: #1a1a1a; background: #fdfbf7; line-height: 1.6; }
+  header { background: #14213d; color: #fff; padding: 18px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 28px; }
+  header h1 span { color: #fca311; }
+  nav a { color: #fff; text-decoration: none; margin-left: 22px; font-family: Arial, sans-serif; font-size: 15px; }
+  .hero { padding: 70px 5%; text-align: center; background: #e5e5e5; }
+  .hero h2 { font-size: 44px; margin-bottom: 14px; }
+  .hero p { font-size: 18px; color: #444; max-width: 640px; margin: 0 auto 24px; font-family: Arial, sans-serif; }
+  .btn { display: inline-block; background: #fca311; color: #14213d; padding: 13px 28px; border-radius: 4px; text-decoration: none; font-family: Arial, sans-serif; font-weight: bold; }
+  section { padding: 50px 5%; }
+  section h2 { font-size: 32px; text-align: center; }
+  section > p { text-align: center; color: #666; font-family: Arial, sans-serif; margin-bottom: 32px; }
+  .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 24px; text-align: center; }
+  .card .pen { font-size: 64px; }
+  .card h3 { font-size: 22px; margin: 12px 0 6px; }
+  .card p { color: #666; font-family: Arial, sans-serif; font-size: 15px; margin-bottom: 12px; }
+  .price { font-size: 22px; font-weight: bold; display: block; margin-bottom: 14px; }
+  .card button { background: #14213d; color: #fff; border: none; padding: 11px 22px; border-radius: 4px; cursor: pointer; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: center; font-family: Arial, sans-serif; }
+  .features div { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 24px; }
+  form { max-width: 520px; margin: 0 auto; font-family: Arial, sans-serif; }
+  label { display: block; margin: 14px 0 6px; font-weight: bold; }
+  input, select, textarea { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 4px; }
+  form button { width: 100%; margin-top: 20px; background: #14213d; color: #fff; border: none; padding: 13px; border-radius: 4px; cursor: pointer; }
+  footer { background: #14213d; color: #fff; text-align: center; padding: 24px; font-family: Arial, sans-serif; font-size: 14px; }
+</style>
 </head>
 <body>
-    <div class="page">
-        <!-- 头部 -->
-        <header>
-            <div class="logo-area">
-                <div class="logo-icon">🌱⚡</div>
-                <div class="logo-text">新<span>能源</span> · 绿动</div>
-            </div>
-            <div class="tagline"># 选择清洁 · 投资未来</div>
-        </header>
 
-        <!-- 主横幅 hero -->
-        <div class="hero">
-            <div class="hero-content">
-                <h1>
-                    让能源<br>
-                    <span class="highlight">绿色觉醒</span>
-                </h1>
-                <p>太阳能、风能、水能、生物质能…… 用可再生力量点亮世界，减少碳足迹，为下一代留住蓝天。</p>
-                <a href="#" class="cta-button">⚡ 加入新能源行动</a>
-            </div>
-            <div class="hero-illustration">
-                ☀️🌬️
-            </div>
-        </div>
+<header>
+  <h1>Inkwell <span>&amp; Co.</span></h1>
+  <nav>
+    <a href="#shop">Shop</a>
+    <a href="#why">Why Us</a>
+    <a href="#contact">Contact</a>
+    <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+  </nav>
+</header>
 
-        <!-- 三大优势卡片 -->
-        <div class="section-title">
-            <i>🌿</i> 为什么选择新能源？
-        </div>
-        <div class="cards">
-            <div class="card">
-                <div class="card-icon">🌎</div>
-                <h3>零碳排放</h3>
-                <p>风能、太阳能发电过程几乎不产生温室气体，有效应对气候变化，守护地球家园。</p>
-            </div>
-            <div class="card">
-                <div class="card-icon">💰</div>
-                <h3>长期经济</h3>
-                <p>可再生能源燃料成本为零，随着技术进步，电价持续走低，节省家庭与企业开支。</p>
-            </div>
-            <div class="card">
-                <div class="card-icon">🔋</div>
-                <h3>能源独立</h3>
-                <p>利用本地阳光与风力，减少对进口化石能源的依赖，增强国家能源安全与韧性。</p>
-            </div>
-        </div>
+<div class="hero">
+  <h2>Write Like It Matters</h2>
+  <p>Handcrafted fountain pens for everyday writers across the United States. Free shipping on orders over $50.</p>
+  <a class="btn" href="#shop">Shop Fountain Pens</a>
+</div>
 
-        <!-- 数据/影响力展示 -->
-        <div class="impact-grid">
-            <div class="impact-item">
-                <div class="impact-number">100%</div>
-                <div class="impact-label">可再生电力目标</div>
-            </div>
-            <div class="impact-item">
-                <div class="impact-number">-67%</div>
-                <div class="impact-label">二氧化碳减排潜力</div>
-            </div>
-            <div class="impact-item">
-                <div class="impact-number">24/7</div>
-                <div class="impact-label">清洁能源不间断</div>
-            </div>
-            <div class="impact-item">
-                <div class="impact-number">∞</div>
-                <div class="impact-label">自然赋予的能量</div>
-            </div>
-        </div>
-
-        <!-- 强力号召区块 -->
-        <div class="callout">
-            <div>
-                <h2>今天，为未来充电</h2>
-                <p>安装屋顶光伏、选择绿电套餐、支持新能源政策 —— 每一步都算数。</p>
-            </div>
-            <a href="#" class="cta-button" style="white-space: nowrap;">🌱 成为改变者</a>
-        </div>
-
-        <!-- 页脚 -->
-        <footer>
-            <div>© 2025 绿色能源倡议 · 纯HTML网站</div>
-            <div><span>☀️ 用清洁能源，点亮每一刻</span></div>
-            <div>🌍 为了更蓝的天，更清的水</div>
-        </footer>
+<section id="shop">
+  <h2>Best Sellers</h2>
+  <p>Our most loved pens — ready to ship from the USA.</p>
+  <div class="products">
+    <div class="card">
+      <div class="pen">🖋️</div>
+      <h3>The Classic</h3>
+      <p>Stainless steel nib, smooth ink flow. Perfect for beginners.</p>
+      <span class="price">$49.00</span>
+      <button onclick="addToCart('The Classic')">Add to Cart</button>
     </div>
+    <div class="card">
+      <div class="pen">✒️</div>
+      <h3>The Heritage</h3>
+      <p>Brass body, 14k gold nib, converter included. A lifetime pen.</p>
+      <span class="price">$189.00</span>
+      <button onclick="addToCart('The Heritage')">Add to Cart</button>
+    </div>
+    <div class="card">
+      <div class="pen">🖊️</div>
+      <h3>The Everyday</h3>
+      <p>Lightweight, pocket-safe, and refillable. Your daily carry pen.</p>
+      <span class="price">$29.00</span>
+      <button onclick="addToCart('The Everyday')">Add to Cart</button>
+    </div>
+    <div class="card">
+      <div class="pen">✍️</div>
+      <h3>The Signature Gift Set</h3>
+      <p>Pen, ink bottle, and leather case in a gift box. Ready to give.</p>
+      <span class="price">$129.00</span>
+      <button onclick="addToCart('The Signature Gift Set')">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <h2>Why Inkwell &amp; Co.?</h2>
+  <p>Built for American writers, backed by a real guarantee.</p>
+  <div class="features">
+    <div><h3>🚚 Free U.S. Shipping</h3><p>Free on orders over $50, 2–5 business days.</p></div>
+    <div><h3>🛡️ Lifetime Warranty</h3><p>Nib repair or replacement — free.</p></div>
+    <div><h3>🎁 Gift Ready</h3><p>Gift box with a handwritten note.</p></div>
+    <div><h3>↩️ 30-Day Returns</h3><p>Try it for 30 days, send it back if not in love.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Questions? Talk to Us</h2>
+  <p>We reply within one business day, Monday–Friday.</p>
+  <form onsubmit="submitForm(event)">
+    <label>Name</label><input type="text" required>
+    <label>Email</label><input type="email" required>
+    <label>Topic</label>
+    <select><option>Order help</option><option>Nib size advice</option><option>Gift wrapping</option><option>Other</option></select>
+    <label>Message</label><textarea rows="4" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  <p>Inkwell &amp; Co. — Fine Fountain Pens, Made to Be Used Every Day</p>
+  <p>hello@inkwellandco.com | Ships from the USA | © 2026 Inkwell &amp; Co.</p>
+</footer>
+
+<script>
+  let count = 0;
+  function addToCart(name) {
+    count++;
+    document.getElementById('cart-count').textContent = count;
+    alert(name + ' added to your cart!');
+  }
+  function submitForm(event) {
+    event.preventDefault();
+    alert('Thanks! Your message has been sent.');
+    event.target.reset();
+  }
+</script>
+
 </body>
 </html>
